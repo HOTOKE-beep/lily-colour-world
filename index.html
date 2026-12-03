@@ -370,5 +370,57 @@ function frameLoop(now) {
 }
 requestAnimationFrame(frameLoop);
 </script>
+
+<audio id="hotokeMusic" loop preload="none">
+  <source src="assets/HOTOKE.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" aria-label="Play music">♫ MUSIC OFF</button>
+
+<style>
+#musicToggle {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 10;
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 30px;
+  background: rgba(15,15,15,.8);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+</style>
+
+<script>
+const music = document.getElementById('hotokeMusic');
+const musicToggle = document.getElementById('musicToggle');
+document.addEventListener('pointerdown', async function startMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicToggle.textContent = '♫ MUSIC ON';
+    } catch (e) {}
+  }
+}, { once: true });
+
+
+musicToggle.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicToggle.textContent = '♫ MUSIC ON';
+    } catch (error) {
+      musicToggle.textContent = '♫ TRY AGAIN';
+    }
+  } else {
+    music.pause();
+    musicToggle.textContent = '♫ MUSIC OFF';
+  }
+});
+</script>
+
 </body>
 </html>
+
